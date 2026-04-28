@@ -3,13 +3,27 @@
   "installCommand": "npm install && npm --prefix frontend install",
   "buildCommand": "npm run build",
   "outputDirectory": "public",
+  "builds": [
+    {
+      "src": "api/[...route].js",
+      "use": "@vercel/node"
+    },
+    {
+      "src": "package.json",
+      "use": "@vercel/static-build",
+      "config": {
+        "distDir": "public"
+      }
+    }
+  ],
   "routes": [
     {
       "src": "/api/(.*)",
       "dest": "/api/[...route].js"
     },
     {
-      "handle": "filesystem"
+      "src": "/assets/(.*)",
+      "dest": "/assets/$1"
     },
     {
       "src": "/(.*)",
